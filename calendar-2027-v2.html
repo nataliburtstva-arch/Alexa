@@ -10,7 +10,7 @@
 <meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="Твой личный календарь успеха в 2027 году">
 <meta property="og:description" content="Нумерологический календарь по дате рождения, 12 месяцев с подсказками и аудиоурок. Александра Бурцева.">
-<meta name="theme-color" content="#CBE1F6">
+<meta name="theme-color" content="#07182b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -197,27 +197,62 @@ body.menu-open{overflow:hidden}
 @media(max-width:359px){.hero-glass{padding:18px}.hero-glass__body{gap:10px}.hero-finding{grid-template-columns:1fr;gap:2px}.hero-finding__label strong{font-size:1.8rem}.hero-finding p{font-size:.72rem}}
 </style>
 <style id="terranova-menu-fix">.header{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(203,225,246,.94)}</style>
-<style id="variant-two-glass-board">
-.variant-two .hero{display:grid;place-items:center}
-.variant-two .hero-grid{width:min(100%,1320px);min-height:clamp(560px,72vh,700px);align-self:center;align-content:center;grid-template-columns:minmax(0,1.05fr) minmax(0,.78fr);gap:clamp(34px,6vw,88px);padding:clamp(36px,6vw,82px);border:1px solid rgba(0,66,155,.28);border-radius:46px;background:rgba(203,225,246,.32);backdrop-filter:blur(16px) saturate(1.14);-webkit-backdrop-filter:blur(16px) saturate(1.14);box-shadow:0 26px 90px rgba(20,36,58,.13);overflow:hidden}
-.variant-two .hero-copy{align-self:center;max-width:640px;margin:0}
-.variant-two .hero-glass{align-self:center;justify-self:stretch;width:100%;min-height:0;padding:4px 0 4px clamp(22px,3vw,44px);border:0;border-left:1px solid rgba(0,66,155,.24);border-radius:0;background:transparent;box-shadow:none;overflow:visible;animation:none}
-.variant-two .hero-glass__duplicate{opacity:.44}
-.variant-two .hero-glass__frost{border-radius:0;background:rgba(203,225,246,.08);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
-.variant-two .hero-glass__head{padding-bottom:14px}
-.variant-two .hero-glass__body{gap:16px}
-.variant-two .hero-glass__wave{margin:20px 0 0}
+<style id="variant-two-velaris">
+.variant-two{color-scheme:dark;--night:#081a2e;--deep:#07182b;--indigo:#00429B;--iris:#CBE1F6;--muted:#B7C9DF;--paper:#0b2038;--white:#F4F8FD;--coral:#8A5B00;--coral-hover:#A97817;--line:rgba(203,225,246,.2);--ink:#14243A;--hero-navy:#14243A;--hero-ink:#F4F8FD;--hero-sky:#CBE1F6;--hero-blue:#00429B}
+.variant-two body{background:#07182b;color:#F4F8FD}
+.variant-two .header{background:rgba(7,24,43,.82);border-bottom:1px solid rgba(203,225,246,.15);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.variant-two .head-row{min-height:66px}
+.variant-two .brand{font-size:1.05rem;color:#F4F8FD}
+.variant-two .brand svg{color:#CBE1F6}
+.variant-two .nav{color:rgba(244,248,253,.78)}
+.variant-two .nav a:hover{color:#CBE1F6}
+.variant-two .head-cta{background:#00429B;color:#F4F8FD;border:1px solid rgba(203,225,246,.52);border-radius:999px}
+.variant-two .burger{color:#F4F8FD;border-color:rgba(203,225,246,.4)}
+.variant-two .hero{position:relative;display:grid;align-items:center;min-height:calc(100svh - 66px);padding:0;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 55%,rgba(0,66,155,.24),transparent 48%),linear-gradient(180deg,#07182b 0%,#091b31 58%,#07182b 100%)}
+.variant-two .hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 100%,rgba(0,66,155,.16),transparent 38%);opacity:.8}
+.variant-two .hero-video,.variant-two .glass-defs,.variant-two .hero-rule,.variant-two .hero-glass{display:none!important}
+.variant-two .hero-orb{position:absolute;z-index:0;left:50%;top:49%;width:min(58vw,620px);height:auto;aspect-ratio:1;transform:translate(-50%,-50%);opacity:.95;pointer-events:none;filter:drop-shadow(0 0 34px rgba(0,66,155,.25))}
+.variant-two .hero-grid{position:relative;z-index:1;display:grid;place-items:center;width:min(100%,1380px);min-height:calc(100svh - 66px);grid-template-columns:minmax(0,1fr);padding:clamp(90px,12vh,128px) clamp(20px,4vw,56px) clamp(44px,7vh,76px);overflow:visible}
+.variant-two .hero-copy{position:relative;z-index:1;width:min(100%,940px);max-width:940px;margin:0 auto;text-align:center}
+.variant-two .hero h1{max-width:100%;margin:0 auto;font-family:Manrope,Arial,sans-serif;font-size:clamp(3.1rem,7.15vw,6.35rem);font-weight:500;line-height:.94;letter-spacing:-.072em;color:#F4F8FD;text-shadow:0 2px 24px rgba(7,24,43,.68)}
+.variant-two .hero h1>span,.variant-two .hero h1>em{display:block}
+.variant-two .hero h1 .hero-year{font-size:.78em;line-height:1.02;letter-spacing:-.065em;color:#F4F8FD}
+.variant-two .hero h1 .hero-year-word{font-size:.54em;letter-spacing:-.035em;vertical-align:.08em;color:#CBE1F6}
+.variant-two .hero h1 .hero-heading-line{font-size:.93em}
+.variant-two .hero h1 em{font-size:1em;line-height:.99;color:#CBE1F6;font-style:normal;letter-spacing:-.075em}
+.variant-two .hero h1 .hero-date{margin-top:.23em;font-size:.38em;line-height:1.25;letter-spacing:-.018em;color:rgba(244,248,253,.83)}
+.variant-two .hero .lede{max-width:43ch;margin:22px auto 0;color:rgba(244,248,253,.78);font-size:clamp(.98rem,1.35vw,1.14rem);line-height:1.6;text-wrap:pretty}
+.variant-two .hero-copy .button{display:inline-flex;justify-content:center;align-items:center;gap:14px;width:auto;min-width:230px;min-height:54px;margin:26px auto 0;padding:13px 25px;border:1px solid rgba(203,225,246,.72);border-radius:999px;clip-path:none;background:#00429B;color:#F4F8FD;box-shadow:0 12px 32px rgba(0,38,91,.32);font-size:.95rem;transition:transform .22s,background .22s,box-shadow .22s}
+.variant-two .hero-copy .button:hover{transform:translateY(-2px);background:#0B58B7;box-shadow:0 15px 38px rgba(0,38,91,.44)}
+.variant-two .hero [data-reveal]{opacity:1!important;transform:none!important}
+.variant-two :focus-visible{outline-color:#CBE1F6}
+.variant-two .year-overview,.variant-two .faq{background:#CBE1F6;color:#14243A}
+.variant-two .section:not(.year-overview):not(.faq){background:#081a2e;color:#F4F8FD}
+.variant-two .footer{background:#07182b;color:#F4F8FD}
 @media(max-width:767px){
- .variant-two .hero{display:grid;place-items:center}
- .variant-two .hero-grid{width:calc(100% - 28px);min-height:0;height:auto;align-self:center;align-content:start;grid-template-columns:minmax(0,1fr);gap:18px;margin-inline:auto;padding:24px 20px 22px;border-radius:28px}
- .variant-two .hero-copy{max-width:100%;margin:0}
- .variant-two .hero-glass{width:100%;padding:17px 0 0;border-left:0;border-top:1px solid rgba(0,66,155,.24);border-radius:0}
- .variant-two .hero-glass__head{padding-bottom:10px}
- .variant-two .hero-glass__body{gap:10px;margin-top:12px}
- .variant-two .hero-glass__foot{margin-top:10px}
- .variant-two .hero-glass__wave{width:min(100%,190px);margin-top:10px}
+ .variant-two .head-row{min-height:62px}
+ .variant-two .brand{font-size:.94rem}
+ .variant-two .hero{min-height:calc(100svh - 62px)}
+ .variant-two .hero-grid{width:100%;min-height:calc(100svh - 62px);padding:82px 18px 36px}
+ .variant-two .hero-orb{top:47%;width:min(88vw,430px);opacity:.83}
+ .variant-two .hero h1{font-size:clamp(2.45rem,9.1vw,3.55rem);line-height:.98;letter-spacing:-.068em}
+ .variant-two .hero h1 .hero-year{font-size:.8em;line-height:1.05}
+ .variant-two .hero h1 .hero-heading-line{font-size:.91em}
+ .variant-two .hero h1 em{font-size:.92em;line-height:1.03}
+ .variant-two .hero h1 .hero-date{margin-top:.28em;font-size:.43em;line-height:1.3}
+ .variant-two .hero .lede{max-width:35ch;margin-top:18px;font-size:.96rem;line-height:1.55}
+ .variant-two .hero-copy .button{width:min(100%,310px);min-height:52px;margin-top:22px}
 }
-@media(max-width:359px){.variant-two .hero-grid{width:calc(100% - 20px);padding:21px 16px;border-radius:24px}.variant-two .hero-glass__body{gap:8px}}
+@media(max-width:359px){
+ .variant-two .hero-grid{padding-inline:14px}
+ .variant-two .hero h1{font-size:clamp(2.18rem,9.3vw,2.55rem)}
+ .variant-two .hero .lede{font-size:.9rem}
+ .variant-two .hero-orb{width:92vw}
+}
+@media(prefers-reduced-motion:reduce){
+ .variant-two html{scroll-behavior:auto}
+ .variant-two .hero-orb{filter:none}
+}
 </style>
 </head>
 <body class="variant-two">
@@ -241,7 +276,7 @@ body.menu-open{overflow:hidden}
 </div></header>
 <main id="main">
 <section class="hero" id="top">
-<video class="hero-video" aria-hidden="true" autoplay muted loop playsinline preload="auto" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260816_125506_3a597378-ec85-4ebd-bd22-03b45508ac62.mp4"></video>
+<canvas class="hero-orb" aria-hidden="true"></canvas>
 <svg class="glass-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
 <filter id="liquid-glass-refraction" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
 <feTurbulence type="fractalNoise" baseFrequency="0.012 0.015" numOctaves="3" result="noise"/>
@@ -785,5 +820,7 @@ body.menu-open{overflow:hidden}
   sync();
 })();
 </script>
-</body>
+<script id="velaris-orb-motion">
+(()=>{const canvas=document.querySelector('.hero-orb');if(!canvas)return;const ctx=canvas.getContext('2d',{alpha:true});if(!ctx)return;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let w=0,h=0,dpr=1,raf=0,angle=0,visible=true;const dots=[];let seed=279;const rand=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};function size(){const r=canvas.getBoundingClientRect();w=r.width;h=r.height;dpr=Math.min(devicePixelRatio||1,1.7);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);dots.length=0;const count=innerWidth<600?116:190;for(let i=0;i<count;i++){const y=1-(i/(count-1))*2;const radius=Math.sqrt(1-y*y),phi=i*Math.PI*(3-Math.sqrt(5));dots.push({x:Math.cos(phi)*radius,y,z:Math.sin(phi)*radius,gold:rand()<.09,twinkle:rand()*6.28,size:.65+rand()*1.5})}draw()}function draw(){if(!w||!h)return;ctx.clearRect(0,0,w,h);const R=Math.min(w,h)*.43,cx=w/2,cy=h/2,spin=angle,tilt=-.16,cos=Math.cos(spin),sin=Math.sin(spin),ct=Math.cos(tilt),st=Math.sin(tilt),pts=[];for(const p of dots){const x=p.x*cos-p.z*sin,z=p.x*sin+p.z*cos,y=p.y*ct-z*st,zz=p.y*st+z*ct,scale=1+zz*.075;pts.push({x:cx+x*R*scale,y:cy+y*R*scale,z:zz,p})}const connect=innerWidth<600?31:38;for(let i=0;i<pts.length;i++){const a=pts[i];if(a.z<-.62)continue;for(let j=i+1;j<pts.length;j++){const b=pts[j];if(b.z<-.62)continue;const dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;if(d<connect*connect){const alpha=(1-Math.sqrt(d)/connect)*Math.min(.44,(a.z+b.z+1.3)*.17);ctx.strokeStyle=(a.p.gold||b.p.gold)?'rgba(138,91,0,'+(alpha*.55)+')':'rgba(203,225,246,'+alpha+')';ctx.lineWidth=.55;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}}for(const a of pts){if(a.z<-.68)continue;const depth=(a.z+1)/2, pulse=.68+.32*Math.sin(angle*1.8+a.p.twinkle),r=a.p.size*(.65+depth*.65);ctx.beginPath();ctx.fillStyle=a.p.gold?'rgba(226,187,111,'+(pulse*(.32+depth*.62))+')':'rgba(203,225,246,'+(pulse*(.28+depth*.72))+')';ctx.shadowColor=a.p.gold?'rgba(226,187,111,.85)':'rgba(111,174,255,.9)';ctx.shadowBlur=depth*9;ctx.arc(a.x,a.y,r,0,Math.PI*2);ctx.fill()}ctx.shadowBlur=0;if(!reduce&&visible){angle+=.0025;raf=requestAnimationFrame(draw)}}function start(){if(!reduce&&!raf&&visible)raf=requestAnimationFrame(draw)}function stop(){if(raf){cancelAnimationFrame(raf);raf=0}}new ResizeObserver(size).observe(canvas);document.addEventListener('visibilitychange',()=>{visible=!document.hidden;if(visible)start();else stop()});if(!reduce)start();else draw()})();
+</script></body>
 </html>
