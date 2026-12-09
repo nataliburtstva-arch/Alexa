@@ -820,7 +820,7 @@ body.sitewide-first-block{background:linear-gradient(180deg,#F5F9FE 0%,#ECF4FC 1
         body: JSON.stringify(lastCalculatedParts)
       });
       const result = await response.json();
-      if (!response.ok || !result.checkoutUrl || !result.accessToken) {
+      if (!response.ok || !result.formFields || !result.accessToken) {
         throw new Error(result.error || 'Оплата временно недоступна');
       }
       const pendingOrder = {
@@ -829,7 +829,19 @@ body.sitewide-first-block{background:linear-gradient(180deg,#F5F9FE 0%,#ECF4FC 1
         accessToken: result.accessToken
       };
       sessionStorage.setItem('calendar2027.pendingOrder', JSON.stringify(pendingOrder));
-      location.assign(result.checkoutUrl);
+      const paymentForm = document.createElement('form');
+      paymentForm.method = 'POST';
+      paymentForm.action = 'https://auth.robokassa.ru/Merchant/Index.aspx';
+      paymentForm.target = '_top';
+      Object.entries(result.formFields).forEach(([name, value]) => {
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = name;
+        input.value = String(value);
+        paymentForm.append(input);
+      });
+      document.body.append(paymentForm);
+      paymentForm.submit();
     } catch (error) {
       paymentStatus.textContent = error.message || 'Не удалось открыть оплату. Попробуй ещё раз.';
       checkoutButton.disabled = false;
