@@ -688,7 +688,7 @@ body.sitewide-first-block{background:linear-gradient(180deg,#F5F9FE 0%,#ECF4FC 1
     deliveryActions.hidden = false;
     [
       ['Скачать календарь PDF', '/api/orders/' + order.invoiceId + '/download', 'pdf'],
-      ['Скачать аудиоурок MP3', '/api/orders/' + order.invoiceId + '/audio', 'mp3']
+      ['Скачать аудиоурок', '/api/orders/' + order.invoiceId + '/audio', order.audioExtension === 'm4a' ? 'm4a' : 'mp3']
     ].forEach(([label, path, extension]) => {
       const button = document.createElement('button');
       button.type = 'button';
@@ -826,6 +826,7 @@ body.sitewide-first-block{background:linear-gradient(180deg,#F5F9FE 0%,#ECF4FC 1
       const pendingOrder = {
         invoiceId: String(result.invoiceId),
         personalYear: Number(result.personalYear),
+        audioExtension: result.audioExtension === 'm4a' ? 'm4a' : 'mp3',
         accessToken: result.accessToken
       };
       sessionStorage.setItem('calendar2027.pendingOrder', JSON.stringify(pendingOrder));
