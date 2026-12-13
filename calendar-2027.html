@@ -667,19 +667,25 @@ body.sitewide-first-block{background:linear-gradient(180deg,#F5F9FE 0%,#ECF4FC 1
   const checkoutUrl = apiBase + '/api/checkout';
   let lastCalculatedParts = null;
   let paymentReady = false;
+  let paymentTestMode = false;
 
   async function refreshPaymentAvailability() {
     try {
       const response = await fetch(apiBase + '/health', { cache: 'no-store' });
       const health = await response.json();
       paymentReady = response.ok && health.paymentsEnabled === true;
+      paymentTestMode = response.ok && health.testMode === true;
     } catch {
       paymentReady = false;
+      paymentTestMode = false;
     }
     checkoutButton.disabled = !paymentReady || !lastCalculatedParts;
+    checkoutButton.textContent = paymentTestMode ? 'Тестовая оплата · 3 300 ₽' : 'Оплатить · 3 300 ₽';
     paymentStatus.textContent = paymentReady
-      ? 'Оплата через Robokassa готова. После подтверждения будут доступны PDF-календарь и аудиоурок.'
-      : 'Оплата включится после настройки Robokassa и загрузки календарей с аудиоуроками.';
+      ? paymentTestMode
+        ? 'Тестовый режим Robokassa: списания не будет. Проверяем оплату и выдачу файлов.'
+        : 'Оплата через Robokassa готова. После подтверждения будут доступны PDF-календарь и аудиоурок.'
+      : 'Оплата пока настраивается. Калькулятор доступен; статус кнопки обновится после настройки Robokassa.';
   }
 
   function showDelivery(order) {
