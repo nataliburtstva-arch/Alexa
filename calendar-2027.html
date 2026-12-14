@@ -727,6 +727,54 @@ body.sitewide-first-block{background:linear-gradient(180deg,#F5F9FE 0%,#ECF4FC 1
   }
 
   async function restorePaidOrder() {
+    const params = new URLSearchParams(location.search);
+    const returnedInvoice = params.get('InvId');
+    const signature = params.get('SignatureValue');
+    const outSum = params.get('OutSum');
+    const isTest = params.get('IsTest') || '';
+    if (returnedInvoice && signature && outSum) {
+      for (let attempt = 0; attempt < 20; attempt += 1) {
+        try {
+          const response = await fetch(apiBase + '/api/payment/restore', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              InvId: returnedInvoice,
+              OutSum: outSum,
+              SignatureValue: signature,
+              IsTest: isTest
+            }),
+            cache: 'no-store'
+          });
+          if (response.ok) {
+            const restored = await response.json();
+            const order = {
+              invoiceId: restored.invoiceId,
+              personalYear: restored.personalYear,
+              audioExtension: restored.audioExtension,
+              accessToken: restored.accessToken
+            };
+            sessionStorage.setItem('calendar2027.pendingOrder', JSON.stringify(order));
+            history.replaceState({}, document.title, location.pathname + location.hash);
+            showDelivery(order);
+            paymentStatus.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+          }
+          if (response.status !== 202) {
+            const previous = JSON.parse(sessionStorage.getItem('calendar2027.pendingOrder') || 'null');
+            if (!previous || String(previous.invoiceId) !== returnedInvoice) {
+              paymentStatus.textContent = 'Не удалось подтвердить оплату автоматически. Обнови страницу через минуту или напиши нам.';
+              return;
+            }
+            break;
+          }
+        } catch {
+          // Retry while Robokassa's server notification is being processed.
+        }
+        await new Promise((resolve) => setTimeout(resolve, 3000));
+      }
+    }
+
     let order;
     try {
       order = JSON.parse(sessionStorage.getItem('calendar2027.pendingOrder') || 'null');
@@ -734,7 +782,6 @@ body.sitewide-first-block{background:linear-gradient(180deg,#F5F9FE 0%,#ECF4FC 1
       return;
     }
     if (!order || !/^\\d{10}$/.test(String(order.invoiceId || '')) || !order.accessToken) return;
-    const returnedInvoice = new URLSearchParams(location.search).get('InvId');
     if (returnedInvoice && returnedInvoice !== String(order.invoiceId)) return;
     for (let attempt = 0; attempt < 20; attempt += 1) {
       try {
@@ -746,6 +793,7 @@ body.sitewide-first-block{background:linear-gradient(180deg,#F5F9FE 0%,#ECF4FC 1
           const status = await response.json();
           if (status.status === 'paid') {
             showDelivery(order);
+            paymentStatus.scrollIntoView({ behavior: 'smooth', block: 'center' });
             return;
           }
         }
@@ -756,7 +804,6 @@ body.sitewide-first-block{background:linear-gradient(180deg,#F5F9FE 0%,#ECF4FC 1
     }
     paymentStatus.textContent = 'Платёж ещё проверяется. Обнови эту страницу через минуту, чтобы увидеть файлы.';
   }
-
   birthday.addEventListener('input', () => {
     const digits = birthday.value.replace(/\D/g, '').slice(0, 8);
     birthday.value = [digits.slice(0, 2), digits.slice(2, 4), digits.slice(4)].filter(Boolean).join('.');
