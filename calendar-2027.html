@@ -741,6 +741,7 @@ body.sitewide-first-block{background:linear-gradient(180deg,#F5F9FE 0%,#ECF4FC 1
     const outSum = params.get('OutSum');
     const isTest = params.get('IsTest') || '';
     if (returnedInvoice && signature && outSum) {
+      let restorePending = false;
       for (let attempt = 0; attempt < 20; attempt += 1) {
         try {
           const response = await fetch(apiBase + '/api/payment/restore', {
@@ -754,7 +755,7 @@ body.sitewide-first-block{background:linear-gradient(180deg,#F5F9FE 0%,#ECF4FC 1
             }),
             cache: 'no-store'
           });
-          if (response.ok) {
+          if (response.status === 200) {
             const restored = await response.json();
             const order = {
               invoiceId: restored.invoiceId,
@@ -768,10 +769,15 @@ body.sitewide-first-block{background:linear-gradient(180deg,#F5F9FE 0%,#ECF4FC 1
             paymentStatus.scrollIntoView({ behavior: 'smooth', block: 'center' });
             return;
           }
-          if (response.status !== 202) {
+          if (response.status === 202) {
+            restorePending = true;
+          } else {
             const previous = JSON.parse(sessionStorage.getItem('calendar2027.pendingOrder') || 'null');
-            if (!previous || String(previous.invoiceId) !== returnedInvoice) {
-              paymentStatus.textContent = 'Не удалось подтвердить оплату автоматически. Обнови страницу через минуту или напиши нам.';
+            if (!previous || String(previous.invoiceId) !== returnedInvoice || !previous.accessToken) {
+              energy.hidden = false;
+              checkoutButton.hidden = true;
+              deliveryActions.hidden = true;
+              paymentStatus.textContent = 'Оплата пока ожидает подтверждения Robokassa. Файлы появятся после подтверждения. Обнови эту страницу через минуту.';
               return;
             }
             break;
@@ -781,6 +787,15 @@ body.sitewide-first-block{background:linear-gradient(180deg,#F5F9FE 0%,#ECF4FC 1
         }
         await new Promise((resolve) => setTimeout(resolve, 3000));
       }
+    }
+
+    if (restorePending) {
+      energy.hidden = false;
+      checkoutButton.hidden = true;
+      deliveryActions.hidden = true;
+      paymentStatus.textContent = 'Оплата пока ожидает подтверждения Robokassa. Файлы появятся после подтверждения. Обнови эту страницу через минуту.';
+      paymentStatus.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
     }
 
     let order;
