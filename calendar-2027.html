@@ -781,7 +781,7 @@ body.sitewide-first-block{background:linear-gradient(180deg,#F5F9FE 0%,#ECF4FC 1
     } catch {
       return;
     }
-    if (!order || !/^\\d{10}$/.test(String(order.invoiceId || '')) || !order.accessToken) return;
+    if (!order || !/^\d{10}$/.test(String(order.invoiceId || '')) || !order.accessToken) return;
     if (returnedInvoice && returnedInvoice !== String(order.invoiceId)) return;
     for (let attempt = 0; attempt < 20; attempt += 1) {
       try {
