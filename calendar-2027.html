@@ -670,9 +670,10 @@ body.sitewide-first-block{background:linear-gradient(180deg,#F5F9FE 0%,#ECF4FC 1
   let paymentTestMode = false;
 
   async function refreshPaymentAvailability() {
+    let health = null;
     try {
       const response = await fetch(apiBase + '/health', { cache: 'no-store' });
-      const health = await response.json();
+      health = await response.json();
       paymentReady = response.ok && health.paymentsEnabled === true;
       paymentTestMode = response.ok && health.testMode === true;
     } catch {
@@ -680,7 +681,7 @@ body.sitewide-first-block{background:linear-gradient(180deg,#F5F9FE 0%,#ECF4FC 1
       paymentTestMode = false;
     }
     checkoutButton.disabled = !paymentReady || !lastCalculatedParts;
-    const priceRub = Number(health.priceRub);
+    const priceRub = Number(health?.priceRub);
     const displayPrice = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 }).format(
       Number.isFinite(priceRub) && priceRub >= 1 ? priceRub : 3300
     );
