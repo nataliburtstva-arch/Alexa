@@ -740,8 +740,8 @@ body.sitewide-first-block{background:linear-gradient(180deg,#F5F9FE 0%,#ECF4FC 1
     const signature = params.get('SignatureValue');
     const outSum = params.get('OutSum');
     const isTest = params.get('IsTest') || '';
+    let restorePending = false;
     if (returnedInvoice && signature && outSum) {
-      let restorePending = false;
       for (let attempt = 0; attempt < 20; attempt += 1) {
         try {
           const response = await fetch(apiBase + '/api/payment/restore', {
