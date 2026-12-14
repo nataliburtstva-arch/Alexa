@@ -690,6 +690,14 @@ body.sitewide-first-block{background:linear-gradient(180deg,#F5F9FE 0%,#ECF4FC 1
 
   function showDelivery(order) {
     paymentStatus.textContent = 'Оплата подтверждена. Твой календарь и аудиоурок готовы к скачиванию.';
+    const energyInfo = energies[Number(order.personalYear) - 1];
+    if (energyInfo) {
+      $('#energy-label').textContent = 'Результат на 2027 год';
+      $('#energy-title').textContent = 'Личный год ' + order.personalYear + ' · ' + energyInfo[0];
+      $('#energy-copy').textContent = energyInfo[1];
+    }
+    energy.hidden = false;
+    checkoutButton.hidden = true;
     deliveryActions.replaceChildren();
     deliveryActions.hidden = false;
     [
