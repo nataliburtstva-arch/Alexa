@@ -336,9 +336,7 @@ body.sitewide-first-block{background:linear-gradient(180deg,#F5F9FE 0%,#ECF4FC 1
 <details><summary>Когда можно будет скачать PDF?</summary><p>После подключения оплаты скачивание предусмотрено прямо на сайте. Календарь будет доступен через 3 минуты после оплаты.</p></details>
 <details><summary id="faq-price">Что входит в 3 300 ₽?</summary><p>PDF-календарь на весь 2027 год для твоей энергии и вводный аудиоурок.</p></details>
 </div></div></section>
-<section class="section contact" id="contact"><div class="shell contact-grid"><div data-reveal><p class="eyebrow">Обратная связь</p><h2>Остались вопросы или возникли проблемы?</h2><p class="lede">Напиши, если есть вопрос по календарю, оплате или скачиванию. Опиши ситуацию — я помогу разобраться.</p><p class="fine">Форма пока не подключена и не отправляет сообщения. Пока напиши мне в <a href="https://www.instagram.com/alexa_burtseva_/" target="_blank" rel="noopener noreferrer">Instagram</a>.</p></div><div data-reveal>
-<form class="stack" id="lead-form"><label class="field">Имя<input name="name" autocomplete="name" placeholder="Как к тебе обращаться" required maxlength="100"></label><label class="field">Телефон<input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required></label><label class="field">Вопрос или проблема<textarea name="message" rows="5" maxlength="2000" placeholder="Опиши, что случилось или что хочешь уточнить" required></textarea></label><button class="button" id="lead-submit" type="submit" disabled>Форма пока не подключена</button><div class="consent"><input id="consent" type="checkbox" required><span><label for="consent">Я согласен на обработку персональных данных</label> и ознакомлен с <a href="#privacy" data-legal="privacy">политикой конфиденциальности</a>.</span></div><p class="fine">Ответы пока не отправляются с сайта. Напиши мне в Instagram.</p></form>
-<div class="success" id="lead-success" tabindex="-1" role="status" hidden><h3>Форма пока не подключена</h3><p>Сообщение не отправлено. Напиши мне в Instagram.</p></div></div></div></section>
+<section class="section contact" id="contact"><div class="shell contact-grid"><div data-reveal><p class="eyebrow">Обратная связь</p><h2>Остались вопросы или возникли проблемы?</h2><p class="lede">Напиши, если есть вопрос по календарю, оплате или скачиванию. Опиши ситуацию — я помогу разобраться.</p></div><div class="stack" data-reveal><h3>Не пришли ссылки после оплаты?</h3><p>Ссылки на PDF и аудиоурок остаются на странице результата оплаты. Если кнопки не появились или не сработали, напиши в Telegram и укажи email оплаты и номер заказа. Не отправляй данные банковской карты.</p><a class="button" href="https://t.me/Alexkalendar_bot" target="_blank" rel="noopener noreferrer">Написать в Telegram</a></div></div></section>
 </main>
 <footer class="footer"><div class="shell footer-grid"><div><a class="brand" href="#top">Александра Бурцева</a><p class="fine">ИП Бурцева Александра Владимировна · ИНН 330640813139<br>Юридический адрес: г. Москва, поселение Филимонковское, ул. Харлампиева, д. 50, корп. 1<br>Телефон: <a href="tel:+79031842591">+7 (903) 184-25-91</a></p></div><nav aria-label="Контакты и документы"><a href="https://www.instagram.com/alexa_burtseva_/">Instagram</a><a href="#privacy" data-legal="privacy">Политика конфиденциальности</a><a href="#offer" data-legal="offer">Оферта</a></nav></div></footer>
 <dialog id="gallery-dialog" aria-label="Просмотр страницы календаря"><button class="close" type="button" aria-label="Закрыть"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#close"/></svg></button><img alt=""></dialog>
@@ -744,6 +742,16 @@ body.sitewide-first-block{background:linear-gradient(180deg,#F5F9FE 0%,#ECF4FC 1
       });
       deliveryActions.append(button);
     });
+    const supportNote = document.createElement("p");
+    supportNote.className = "fine";
+    const supportLink = document.createElement("a");
+    const botStart = "https://t.me/Alexkalendar_bot?start=order_" + encodeURIComponent(order.invoiceId);
+    supportLink.href = botStart;
+    supportLink.target = "_blank";
+    supportLink.rel = "noopener noreferrer";
+    supportLink.textContent = "Написать в Telegram";
+    supportNote.append("Если ссылки не появились или кнопки скачивания не сработали — ", supportLink, ". Сами файлы также доступны по кнопкам выше.");
+    deliveryActions.append(supportNote);
   }
 
   async function restorePaidOrder() {
